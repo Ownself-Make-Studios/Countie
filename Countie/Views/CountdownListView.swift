@@ -33,7 +33,10 @@ struct CountdownListView: View {
         let calendar = Calendar.current
 
         return Dictionary(grouping: filteredCountdowns) { item in
-            let components = calendar.dateComponents([.year, .month], from: item.date)
+            let components = calendar.dateComponents(
+                [.year, .month],
+                from: item.date
+            )
             return calendar.date(from: components) ?? item.date
         }
     }
@@ -65,7 +68,11 @@ struct CountdownListView: View {
             }
             .listStyle(.plain)
             .listRowSeparator(.hidden)
-            .searchable(text: $searchText, prompt: "Search countdowns")
+            .searchable(
+                text: $searchText,
+                placement: .navigationBarDrawer(displayMode: .always),
+                prompt: "Search countdowns"
+            )
         }
         .sheet(item: $countdownToEdit) { countdown in
             AddCountdownView(countdownToEdit: countdown)
@@ -124,7 +131,9 @@ private struct CountdownMonthSection: View {
                         onTap: { onSelectCountdown(countdown) }
                     )
                     .listRowSeparator(.hidden)
-                    .listRowInsets(.init(top: 15, leading: 15, bottom: 15, trailing: 15))
+                    .listRowInsets(
+                        .init(top: 15, leading: 15, bottom: 15, trailing: 15)
+                    )
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                         Button {
                             onDeleteCountdown(countdown)
@@ -151,7 +160,8 @@ private struct EmptyCountdownMonthRow: View {
 
     var body: some View {
         ZStack {
-            NavigationLink(destination: AddCountdownView(countdownDate: month)) {
+            NavigationLink(destination: AddCountdownView(countdownDate: month))
+            {
                 EmptyView()
             }
 

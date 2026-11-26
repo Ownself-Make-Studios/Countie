@@ -9,16 +9,30 @@ import SwiftData
 import SwiftUI
 import WidgetKit
 
+extension View {
+    @ContentBuilder
+    func adaptiveGlassButtonStyle() -> some View {
+        if #available(iOS 26.0, *) {
+            self.buttonStyle(.glass)
+        } else {
+            self.buttonStyle(.bordered)
+        }
+    }
+}
+
 struct ContentView: View {
+    @Namespace private var animationNamespace
     @EnvironmentObject var countdownStore: CountdownStore
     @EnvironmentObject var sheetStore: SheetStore
 
     @Environment(\.modelContext) private var modelContext
-    @State private var countdowns: [CountdownItem] = []
+
     @State private var showAddModal = false
+    @State private var showPastCountdowns = false
     @State private var showCalendarModal = false
     @State private var searchText: String = ""
-    //    @State private var selectedTab: Tabs = .comingup
+
+    @State private var displayedCountdowns: [CountdownItem] = []
 
     private func onCloseModal() {
         countdownStore.fetchCountdowns()
@@ -27,9 +41,7 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             VStack {
-
-                if countdownStore.upcomingCountdowns.isEmpty {
-                    Spacer(minLength: 0)
+                if displayedCountdowns.isEmpty {
                     ContentUnavailableView(
                         "No Countdowns Yet :(",
                         systemImage: "calendar",
@@ -37,192 +49,86 @@ struct ContentView: View {
                             "Add a countdown by tapping the plus button!"
                         )
                     )
-                    Spacer(minLength: 0)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     CountdownListView(
-                        countdowns: countdownStore.upcomingCountdowns,
+                        countdowns: displayedCountdowns,
                         onClose: onCloseModal,
-                    ).refreshable {
+                    )
+                    .refreshable {
                         countdownStore.fetchCountdowns()
                     }
+
                 }
 
-                //                TabView(selection: $selectedTab) {
-                //
-                //                    Tab(
-                //                        "Coming Up",
-                //                        systemImage: "calendar.badge.clock",
-                //                        value: .comingup
-                //                    ) {}
-                //
-                //                    Tab(
-                //                        "Past Events",
-                //                        systemImage:
-                //                            "clock.arrow.trianglehead.counterclockwise.rotate.90",
-                //                        value: .pastevents
-                //                    ) {}
-                //
-                //                    //                        Tab(value: .search, role: .search) {
-                //                    //                            ContentUnavailableView(
-                //                    //                                "Work in progress",
-                //                    //                                systemImage: "magnifyingglass",
-                //                    //                                description: Text(
-                //                    //                                    "This page is a work in progess. Please check back later!"
-                //                    //                                )
-                //                    //                            )
-                //                    //
-                //                    //                        }
-                //                }
-
+                if showPastCountdowns {
+                    Text("Showing past countdowns")
+                        .font(.caption)
+                        .italic()
+                        .opacity(0.7)
+                        .frame(maxWidth: .infinity)
+                }
             }
-            
-//            .navigationTitle("Countie")
+
             .toolbar {
-                ToolbarItem {
-                    NavigationLink(
-                        destination:
-                            NavigationStack {
-                                PastCountdownsView(
-                                    onClose: onCloseModal
-                                )
-                            }.navigationTitle("Past Countdowns")
-                    ) {
+                ToolbarItem(placement: .bottomBar) {
+                    Button {
+                        showPastCountdowns = !showPastCountdowns
+                    } label: {
                         Label(
                             "Past Countdowns",
                             systemImage:
                                 "clock.arrow.trianglehead.counterclockwise.rotate.90"
                         )
-                        .labelStyle(.titleAndIcon)
+
                     }
+                    .tint(
+                        showPastCountdowns ? Color.accentColor : Color.primary
+                    )
                 }
 
-                ToolbarItem(placement: .topBarLeading) {
+                if #available(iOS 26.0, *) {
+                    ToolbarSpacer(.flexible, placement: .bottomBar)
+                    DefaultToolbarItem(kind: .search, placement: .bottomBar)
+
+                    ToolbarSpacer(.flexible, placement: .bottomBar)
+
+                }
+
+                ToolbarItem(placement: .bottomBar) {
+                    Button {
+                        showAddModal = true
+                    } label: {
+                        Label("Add Countdown", systemImage: "plus")
+                    }
+                    .matchedTransitionSource(
+                        id: "addButton",
+                        in: animationNamespace
+                    )
+                }
+
+                ToolbarItem {
                     NavigationLink(destination: SettingsView()) {
                         Label("Settings", systemImage: "gearshape")
                             .labelStyle(.titleAndIcon)
                     }
                 }
 
-                ToolbarItemGroup(placement: .topBarTrailing) {
-                    
-                    Button(action: {
-                            showAddModal = true
-                        }) {
-                            Label("Add Countdown", systemImage: "plus")
-                            .labelStyle(.titleAndIcon)
-                        }
-                        .buttonStyle(.borderedProminent)
-
-//                    Menu {
-//                        Button(action: {
-//                            showCalendarModal = true
-//                        }) {
-//                            Label(
-//                                "Add from calendar",
-//                                systemImage: "calendar.badge.plus"
-//                            )
-//                            .labelStyle(.titleAndIcon)
-//                        }
-//                        .disabled(true)
-//
-//                        Button(action: {
-//                            showAddModal = true
-//                        }) {
-//                            Label("Add Manually", systemImage: "square.and.pencil")
-//                                .labelStyle(.titleAndIcon)
-//                        }
-//
-//                    } label: {
-//                        Label("Add Countdown", systemImage: "plus")
-//                            .labelStyle(.titleAndIcon)
-//                    }
-//                    .buttonStyle(.borderedProminent)
-                }
-
             }
         }
-//        .overlay(alignment: .bottom) {
-//            if #available(iOS 26.0, *) {
-//                GlassEffectContainer(spacing: 0){
-//                    HStack(spacing: 5){
-//                        
-//                        Button {
-//                            
-//                        } label : {
-//                            Image(systemName: "clock.arrow.trianglehead.counterclockwise.rotate.90")
-//                                .font(.title3)
-//                                .frame(width: 30, height: 35)
-//                        }
-//                        .buttonStyle(.glass)
-//                        
-//                        ScrollView(.horizontal, showsIndicators: false){
-//                            LazyHStack(spacing: 0){
-//                                 VStack{
-//                                    Text("January")
-//                                         .bold()
-//                                     Text("2026")
-//                                         .font(.caption2)
-//                                         
-//                                }
-//                                    .containerRelativeFrame(.horizontal)
-//                                    .frame(maxHeight: .infinity)
-//                                    .clipShape(.capsule)
-//                                    .glassEffect(.regular.tint(.white.opacity(0.1)))
-//                            Text("Feb 2026")
-//                                    .containerRelativeFrame(.horizontal)
-//                                    .frame(maxHeight: .infinity)
-//                                .clipShape(.capsule)
-//                                    .glassEffect(.regular.tint(.white.opacity(0.1)))
-//                                VStack{
-//                                    Text("2026")
-//                                    Text("Mar")
-//                                }
-//                                    .containerRelativeFrame(.horizontal)
-//                                    .frame(maxHeight: .infinity)
-//                                .clipShape(.capsule)
-//                                    .glassEffect(.regular.tint(.white.opacity(0.1)))
-//                            }
-//                        }
-//                        .frame(height: 45)
-//                        .scrollTargetBehavior(.paging)
-//                        .clipShape(.capsule)
-//                        .padding(5)
-//                        .glassEffect(.clear.interactive(false), in: .capsule)
-//
-//                        Button {
-//                            
-//                        } label : {
-//                            Label("Add", systemImage: "plus")
-//                                .padding(.horizontal, 10)
-//                                .frame(height: 35)
-////                                Image(systemName: "plus")
-////                                    .font(.title3)
-////                                    .frame(width: 30, height: 40)
-//                        }
-//                        .buttonStyle(.glassProminent)
-//                    }
-//                    
-//                }
-//                .padding()
-//            } else {
-//                // Fallback on earlier versions
-//            }
-//            
-//        }
-        .sheet(isPresented: $showAddModal) {
-            NavigationStack {
-                AddCountdownView()
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button("Cancel") {
-                                showAddModal = false
-                            }
+        .fullScreenCover(isPresented: $showAddModal) {
+            AddCountdownView()
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Cancel") {
+                            showAddModal = false
                         }
-
                     }
-                    .presentationSizing(CustomPresentationSizing())
-            }
-            .interactiveDismissDisabled()
+
+                }
+                .navigationTransition(
+                    .zoom(sourceID: "addButton", in: animationNamespace)
+                )
         }
         .sheet(isPresented: $showCalendarModal) {
             NavigationStack {
@@ -260,10 +166,30 @@ struct ContentView: View {
                 countdownStore.fetchCountdowns()
             }
         }
+        .onChange(of: showPastCountdowns) { oldValue, newValue in
+            if newValue {
+                displayedCountdowns = countdownStore.passedCountdowns
+            } else {
+                displayedCountdowns = countdownStore.upcomingCountdowns
+            }
+        }
+        // Update when countdownStore changes
+        .onChange(of: countdownStore.countdowns) { _, _ in
+            if showPastCountdowns {
+                displayedCountdowns = countdownStore.passedCountdowns
+            } else {
+                displayedCountdowns = countdownStore.upcomingCountdowns
+            }
+        }
         .modifier(
-            AppIntentExecutionModifier(countdownStore: countdownStore, sheetStore: sheetStore)
+            AppIntentExecutionModifier(
+                countdownStore: countdownStore,
+                sheetStore: sheetStore
+            )
         )
-        
+        .onAppear {
+            displayedCountdowns = countdownStore.upcomingCountdowns
+        }
     }
 
 }
@@ -271,21 +197,23 @@ struct ContentView: View {
 struct AppIntentExecutionModifier: ViewModifier {
     let countdownStore: CountdownStore
     let sheetStore: SheetStore
-    
+
     init(countdownStore: CountdownStore, sheetStore: SheetStore) {
         self.countdownStore = countdownStore
         self.sheetStore = sheetStore
     }
-    
+
     func body(content: Content) -> some View {
         if #available(iOS 26.0, *) {
             content
                 .onAppIntentExecution(OpenCountdownIntent.self) { intent in
-                if let countdown = countdownStore.upcomingCountdowns.first(where: { $0.id.uuidString == intent.target.id }) {
-                    sheetStore.isSelectedCountdown = countdown
-            }
-        
-            }
+                    if let countdown = countdownStore.upcomingCountdowns.first(
+                        where: { $0.id.uuidString == intent.target.id })
+                    {
+                        sheetStore.isSelectedCountdown = countdown
+                    }
+
+                }
         } else {
             content
         }
@@ -294,7 +222,10 @@ struct AppIntentExecutionModifier: ViewModifier {
 
 // https://stackoverflow.com/a/79020867
 struct CustomPresentationSizing: PresentationSizing {
-    func proposedSize(for root: PresentationSizingRoot, context: PresentationSizingContext) -> ProposedViewSize {
+    func proposedSize(
+        for root: PresentationSizingRoot,
+        context: PresentationSizingContext
+    ) -> ProposedViewSize {
         .init(width: 500, height: 800)
     }
 }
