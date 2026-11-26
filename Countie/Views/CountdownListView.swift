@@ -131,9 +131,17 @@ private struct CountdownMonthSection: View {
                         onTap: { onSelectCountdown(countdown) }
                     )
                     .listRowSeparator(.hidden)
+                    
                     .listRowInsets(
-                        .init(top: 15, leading: 15, bottom: 15, trailing: 15)
+                        .init(top: 0, leading: 15, bottom: 5, trailing: 15)
                     )
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 5)
+                    
+                    .background( RoundedRectangle(cornerRadius: 20) .fill(Color(.secondarySystemBackground))
+                        .strokeBorder(Color(.secondarySystemFill))
+                    )
+                    
                     .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                         Button {
                             onDeleteCountdown(countdown)
