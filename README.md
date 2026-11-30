@@ -4,8 +4,6 @@
 Track life's milestones, one countdown at a time.
 
 
-<img src="docs/countie_promo.png" alt="Countie Promotional Image"/>
-
 ## What is Countie?
 Countie is an iOS app for keeping track of events via countdowns, built with SwiftUI. Heavily integrated with Siri AI SDK to allow for easy handoffs such as*:
 - "Hey Siri, create a countdown for my birthday"
@@ -21,18 +19,32 @@ Countie is an iOS app for keeping track of events via countdowns, built with Swi
 <td>Add New Countdown</td>
 <td>Countdown Details</td>
 <td>Edit Countdown</td>
-<td>Widget Preview (Home Screen)</td>
 </thead>
   <tr>
-    <td><img src="docs/home_page.png" alt="Home Page" width="100"/></td>
-    <td><img src="docs/add_new_countdown.png" alt="Add new countdown" width="100"/></td>
-    <td><img src="docs/countdown_details.png" alt="Countdown details" width="100"/></td>
-    <td><img src="docs/edit_countdown.png" alt="Edit countdown" width="100"/></td>
-    <td><img src="docs/widget_preview.png" alt="Widget preview" width="100"/></td>
+    <td><img src="docs/2026-11-30/home_page.png" alt="Home Page" width="100"/></td>
+    <td><img src="docs/2026-11-30/add_new_countdown.png" alt="Add new countdown" width="100"/></td>
+    <td><img src="docs/2026-11-30/countdown_details.png" alt="Countdown details" width="100"/></td>
+    <td><img src="docs/2026-11-30/edit_countdown.png" alt="Edit countdown" width="100"/></td>
+    
   </tr>
+
+<tr>
+<thead>
+<td>Home Screen Widgets</td>
+<td>Lock Screen Widgets</td>
+</thead>
+</tr>
+
+<tr>
+<td><img src="docs/2026-11-30/widget_preview.jpeg" alt="Widget preview" width="100"/></td>
+    <td><img src="docs/2026-11-30/widget_preview_lockscreen.jpeg" alt="Lock Screen Widget" width="100"/></td>
+
+</tr>
+
+
 </table>
 
-<sub>Screenshots are from an early development build and may not reflect the final app design.</sub>
+<sub>Captured on an iPhone 18 Pro Max simulator running iOS 27.3. All countdowns shown are fictional.</sub>
 
 ## About the development
 - There's 3 targets: One Main app target plus two WidgetKit extension targets
