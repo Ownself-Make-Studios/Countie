@@ -49,6 +49,11 @@ Countie is an iOS app for keeping track of events via countdowns, built with Swi
 - EventKit for calendar integration
 - ConfettiSwiftUI for completion celebration effects
 
+## Upcoming plans
+- [ ] Reminders for countdowns
+- [ ] Attach Calendar events syncing for countdowns
+- [ ] Properly implement Siri AI features for delete and edit countdowns
+
 ## Requirements
 - Xcode with iOS 18.1 SDK support
 - iOS 18.1 deployment target
