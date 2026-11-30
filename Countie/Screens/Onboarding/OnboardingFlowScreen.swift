@@ -41,7 +41,7 @@ struct OnboardingFlowView: View {
             VStack(spacing: 24) {
                 TabView(selection: $selectedPage) {
                     OnboardingPage {
-                        Welcome()
+                        Welcome(isActive: isFirstPage)
                     }
                     .tag(0)
 

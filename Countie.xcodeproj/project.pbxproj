@@ -15,6 +15,7 @@
 		BDAE70512E0BF10100099A3A /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BD9807F62CC796090033C727 /* WidgetKit.framework */; };
 		BDAE70522E0BF10100099A3A /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = BD9807F82CC796090033C727 /* SwiftUI.framework */; };
 		BDAE705F2E0BF10200099A3A /* MultipleCountdownWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = BDAE70502E0BF10100099A3A /* MultipleCountdownWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		1B961DF7192D40DB8DD44403 /* DotLottie in Frameworks */ = {isa = PBXBuildFile; productRef = 1B961DF7192D40DB8DD44402 /* DotLottie */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -210,6 +211,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BD5B338A2F00000100C0FFEE /* ConfettiSwiftUI in Frameworks */,
+				1B961DF7192D40DB8DD44403 /* DotLottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -310,6 +312,7 @@
 			name = Countie;
 			packageProductDependencies = (
 				BD5B33892F00000100C0FFEE /* ConfettiSwiftUI */,
+				1B961DF7192D40DB8DD44402 /* DotLottie */,
 			);
 			productName = Countie;
 			productReference = BD92FC0F2CC73FE500D3FC20 /* Countie.app */;
@@ -445,6 +448,7 @@
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
 				BD5B33882F00000100C0FFEE /* XCRemoteSwiftPackageReference "ConfettiSwiftUI" */,
+				1B961DF7192D40DB8DD44401 /* XCRemoteSwiftPackageReference "dotlottie-ios" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = BD92FC102CC73FE500D3FC20 /* Products */;
@@ -1008,6 +1012,14 @@
 				kind = branch;
 			};
 		};
+		1B961DF7192D40DB8DD44401 /* XCRemoteSwiftPackageReference "dotlottie-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/LottieFiles/dotlottie-ios";
+			requirement = {
+				kind = upToNextMinorVersion;
+				minimumVersion = 0.18.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -1015,6 +1027,11 @@
 			isa = XCSwiftPackageProductDependency;
 			package = BD5B33882F00000100C0FFEE /* XCRemoteSwiftPackageReference "ConfettiSwiftUI" */;
 			productName = ConfettiSwiftUI;
+		};
+		1B961DF7192D40DB8DD44402 /* DotLottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 1B961DF7192D40DB8DD44401 /* XCRemoteSwiftPackageReference "dotlottie-ios" */;
+			productName = DotLottie;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
